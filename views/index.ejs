@@ -1,0 +1,32 @@
+<body>
+    <h1>
+        <%= title %>
+    </h1>
+    <ul>
+        <% messages.map((message)=> { %>
+            <ul>
+                <li>
+                    <span name="text" class="text">
+                        <%= message.text %>
+                    </span>
+                </li>
+                <li>
+                    <span name="user">
+                        <%= message.user %>
+                    </span>
+                </li>
+                <li>
+                    <span name="added">
+                        <%= message.added %>
+                    </span>
+                </li>
+            </ul>
+
+
+            <form method="GET" action="/details">
+                <input type="hidden" name="id" value="<%= message.id %>">
+                    <button type="submit">Open For Details</button>
+            </form>
+            <% }) %>
+    </ul>
+</body>
